@@ -435,15 +435,16 @@ const CATS = {
   SABONETE: { label: "Sabonetes", singular: "Sabonete", desc: "O banho como ritual de cuidado" },
   CORPO: { label: "Corpo", singular: "Cuidado com o corpo", desc: "Hidratação que nutre e perfuma" },
 };
-const FAM = { CITRICO: { label: "Cítrico", color: "#C9A43A" }, AMADEIRADO: { label: "Amadeirado", color: "#8A6A4F" } };
+const FAM = { AMADEIRADO: { label: "Amadeirado", color: "#8A6A4F" }, FLORAL: { label: "Floral", color: "#C08A93" }, ORIENTAL: { label: "Oriental", color: "#9C5B3B" }, CITRICO: { label: "Cítrico", color: "#C9A43A" }, AROMATICO: { label: "Aromático", color: "#6F7F63" } };
+const SIZES = (id) => [{ id: id + "30", vol: "30ml", price: 0, stock: "ok" }, { id: id + "100", vol: "100ml", price: 0, stock: "ok" }];
 const P = [
   { slug: "instinto", name: "Instinto", cat: "PERFUME", fam: "CITRICO", gender: "Masculino", longevity: 4, sillage: 4,
     desc: "Para noites em que você quer chegar com presença. Instinto combina o frescor cítrico com um fundo amadeirado marcante: masculino, fresco e versátil para o trabalho, os compromissos do dia e aquele encontro depois do expediente. Inspirado no perfil olfativo do Dior Sauvage.",
     top: ["Bergamota", "Limão", "Pimenta-preta"], heart: ["Alecrim", "Cipreste"], base: ["Notas amadeiradas", "Âmbar"], occ: ["DIA", "NOITE", "CALOR"],
-    imgs: ["instinto-2", "instinto-1", "instinto-3"], accent: "#2B3A55", vars: [{ id: "i100", vol: "100ml", price: 0, stock: "ok" }] },
+    imgs: ["instinto-2", "instinto-1", "instinto-3"], accent: "#2B3A55", insp: "Sauvage", vars: SIZES("in") },
   { slug: "impeto", name: "Ímpeto", cat: "PERFUME", fam: "CITRICO", gender: "Masculino", isNew: true,
     desc: "O perfume que você sempre quis, por um preço que você não esperava. Ímpeto, o novo lançamento da Luné Seven, combina frescor vibrante, sofisticação e personalidade em uma fragrância feita para homens que sabem o poder de uma boa presença. Porque não é só sobre estar bem vestido: é sobre ser lembrado. Inspirado no icônico Sospiro Vibrato, uma fragrância de luxo que custa cerca de R$ 2.000 — por menos de R$ 100.",
-    imgs: ["impeto-1", "impeto-2"], vars: [{ id: "im100", vol: "100ml", price: 0, stock: "ok" }] },
+    imgs: ["impeto-1", "impeto-2"], insp: "Vibrato", vars: SIZES("im") },
   { slug: "creme-hidratante-corporal", name: "Creme Hidratante Corporal", cat: "CORPO",
     desc: "Nutre, perfuma e preserva. Um creme de textura macia que envolve a pele em hidratação e deixa um perfume delicado ao longo do dia. Rituais sensoriais para uma vida mais plena.",
     imgs: ["creme-hidratante-corporal-1", "creme-hidratante-corporal-2", "creme-hidratante-corporal-3"], vars: [{ id: "c30", vol: "30ml", price: 0, stock: "ok" }] },
@@ -467,7 +468,37 @@ const P = [
     desc: "Barra artesanal com relevo floral esculpido à mão. Um ritual de autocuidado começa nos detalhes: espuma cremosa e um aroma que desperta os sentidos.",
     imgs: ["sabonete-verde-1"], vars: [{ id: "sv", vol: "Unidade", price: 0, stock: "ok" }] },
 ];
-const img = (n) => `produtos/${n}.webp`;
+// Imagem provisória (frasco na cor do produto) para perfumes ainda sem foto.
+function phImg(name, color) {
+  const e = (t) => t.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
+  const label = e(name.length > 14 ? name.slice(0, 13) + "…" : name), size = name.length > 9 ? 30 : 38;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500"><defs><radialGradient id="bg" cx="50%" cy="38%" r="75%"><stop offset="0" stop-color="#f4ede2"/><stop offset="1" stop-color="#e3d6c3"/></radialGradient><linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="${color}" stop-opacity=".92"/><stop offset=".55" stop-color="${color}" stop-opacity=".72"/><stop offset="1" stop-color="${color}" stop-opacity=".95"/></linearGradient><linearGradient id="cap" x1="0" x2="1"><stop offset="0" stop-color="#7b3f12"/><stop offset=".5" stop-color="#e3be89"/><stop offset="1" stop-color="#7b3f12"/></linearGradient></defs><rect width="400" height="500" fill="url(#bg)"/><ellipse cx="200" cy="432" rx="118" ry="14" fill="#1e1a17" opacity=".12"/><rect x="168" y="92" width="64" height="58" rx="6" fill="url(#cap)"/><rect x="182" y="146" width="36" height="20" fill="#cfc3b2"/><rect x="96" y="162" width="208" height="268" rx="26" fill="url(#gl)"/><rect x="108" y="174" width="22" height="244" rx="11" fill="#fff" opacity=".22"/><rect x="128" y="236" width="144" height="126" rx="4" fill="#faf9f6" opacity=".94"/><rect x="134" y="242" width="132" height="114" rx="2" fill="none" stroke="#aa6a2c" stroke-width="1"/><text x="200" y="${292 + (size > 30 ? 4 : 0)}" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="${size}" fill="#1e1a17">${label}</text><text x="200" y="324" text-anchor="middle" font-family="Manrope, Arial, sans-serif" font-size="10" letter-spacing="4" fill="#7b3f12">LUNÉ SEVEN</text><text x="200" y="476" text-anchor="middle" font-family="Manrope, Arial, sans-serif" font-size="11" letter-spacing="3" fill="#6b6159">FOTO EM BREVE</text></svg>`;
+  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+}
+// Linha de perfumes Luné Seven: [nome, inspiração, gênero, família]
+const LINE = [
+  ["Million", "1 Million", "Masculino", "ORIENTAL"], ["Sultão", "Alex Xe / Assad", "Masculino", "ORIENTAL"], ["Supremo", "Aventus Absolut", "Masculino", "AMADEIRADO"],
+  ["Onix", "Baccarat", "Unissex", "ORIENTAL"], ["Eclipse", "Bleu de Chanel", "Masculino", "AMADEIRADO"], ["Grace", "Chloé", "Feminino", "FLORAL"],
+  ["Vértice", "Creed Aventus", "Masculino", "AMADEIRADO"], ["Flora", "Delina Rose", "Feminino", "FLORAL"], ["Lady", "English Pear", "Feminino", "FLORAL"],
+  ["Iris", "Erba", "Unissex", "ORIENTAL"], ["Scarlet", "Good Girl", "Feminino", "ORIENTAL"], ["Diva", "Idôle", "Feminino", "FLORAL"],
+  ["Dream", "Imagination", "Masculino", "CITRICO"], ["Artreio", "Invictus", "Masculino", "AMADEIRADO"], ["Áurea", "J'adore", "Feminino", "FLORAL"],
+  ["Luxúria", "La Bomba", "Feminino", "FLORAL"], ["Aurora", "La Vie Est Belle", "Feminino", "ORIENTAL"], ["Lataf Berry", "Lattaf Berry", "Feminino", "ORIENTAL"],
+  ["Star", "Libre", "Feminino", "AROMATICO"], ["Light", "Light Blue", "Feminino", "CITRICO"], ["Moiselle", "Mademoiselle", "Feminino", "FLORAL"],
+  ["Absoluto", "MYSLF - Yves Saint Laurent", "Masculino", "AMADEIRADO"], ["Lumiere", "Prada Paradoxe", "Feminino", "FLORAL"], ["Divina", "Scandal", "Feminino", "FLORAL"],
+  ["Valaia", "Vallaia", "Feminino", "FLORAL"], ["Vanila", "Vanilla Lace", "Feminino", "ORIENTAL"], ["Yaris", "Yara", "Feminino", "ORIENTAL"],
+  ["Prime", "212 VIP masculino", "Masculino", "ORIENTAL"], ["Rubi", "212 VIP Rosé", "Feminino", "FLORAL"], ["Celeste", "Angel", "Feminino", "ORIENTAL"],
+  ["Zafir", "Al Haramain", "Unissex", "ORIENTAL"],
+];
+const ACCENT = { AMADEIRADO: "#5B4636", FLORAL: "#B9747F", ORIENTAL: "#8E4A2B", CITRICO: "#B8912F", AROMATICO: "#5F6F57" };
+const MOOD = { AMADEIRADO: "um fundo amadeirado elegante, que transmite presença e segurança", FLORAL: "um buquê floral luminoso, delicado e marcante ao mesmo tempo", ORIENTAL: "um calor envolvente de especiarias, âmbar e baunilha, feito para ser lembrado", CITRICO: "um frescor cítrico vibrante, leve e cheio de energia", AROMATICO: "um acorde aromático sofisticado, entre ervas e lavanda" };
+const WHO = { Masculino: "masculino", Feminino: "feminino", Unissex: "compartilhável" };
+const slugOf = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+for (const [name, insp, gender, fam] of LINE) {
+  const slug = slugOf(name);
+  P.push({ slug, name, cat: "PERFUME", fam, gender, insp, desc: `${name} é um perfume ${WHO[gender]} da Luné Seven com ${MOOD[fam]}. Disponível em 30ml, para levar na bolsa, e em 100ml, para o seu ritual de todos os dias.`, imgs: [phImg(name, ACCENT[fam])], vars: SIZES(slug) });
+}
+
+const img = (n) => (n.startsWith("data:") ? n : `produtos/${n}.webp`);
 const STOCK = { ok: ["Em Estoque", "ok"], low: ["Últimas Unidades", "warn"], off: ["Sob Encomenda / Esgotado", "off"] };
 const OCC = { DIA: "Dia", NOITE: "Noite", CALOR: "Clima Quente", FRIO: "Clima Frio" };
 
@@ -602,8 +633,8 @@ function mountSearch(host, onPick) {
   const draw = () => {
     const q = norm(input.value.trim());
     if (!q) { box.innerHTML = `<div style="padding:14px"><p class="eyebrow" style="margin-bottom:10px">Buscas populares</p><div style="display:flex;flex-wrap:wrap;gap:8px">${SUG.map((s) => `<button class="chip" data-s="${s}">${s}</button>`).join("")}</div></div>`; return; }
-    const res = P.map((p) => { const note = [...(p.top || []), ...(p.heart || []), ...(p.base || [])].find((n) => norm(n).includes(q)); const hay = norm([p.name, kind(p), CATS[p.cat].label, p.desc].join(" ")); return { p, note, hit: hay.includes(q) || note }; }).filter((r) => r.hit);
-    box.innerHTML = res.length ? res.map((r) => `<div class="sres" data-slug="${r.p.slug}"><img src="${img(r.p.imgs[0])}" alt="" /><div style="flex:1;min-width:0"><span class="eyebrow" style="font-size:.58rem">Luné Seven</span><div class="n">${r.p.name}</div><div class="k">${r.note ? "Nota de " + r.note : kind(r.p)}</div></div><span class="k">${fromPrice(r.p)}</span></div>`).join("") : `<p style="padding:18px;font-size:.88rem;color:var(--muted)">Nada encontrado para “${esc(input.value)}”.</p>`;
+    const res = P.map((p) => { const note = [...(p.top || []), ...(p.heart || []), ...(p.base || [])].find((n) => norm(n).includes(q)); const hay = norm([p.name, kind(p), CATS[p.cat].label, p.desc, p.insp || ""].join(" ")); const insp = p.insp && norm(p.insp).includes(q) ? p.insp : null; return { p, note, insp, hit: hay.includes(q) || note }; }).filter((r) => r.hit);
+    box.innerHTML = res.length ? res.map((r) => `<div class="sres" data-slug="${r.p.slug}"><img src="${img(r.p.imgs[0])}" alt="" /><div style="flex:1;min-width:0"><span class="eyebrow" style="font-size:.58rem">Luné Seven</span><div class="n">${r.p.name}</div><div class="k">${r.insp ? "Inspiração: " + r.insp : r.note ? "Nota de " + r.note : kind(r.p)}</div></div><span class="k">${fromPrice(r.p)}</span></div>`).join("") : `<p style="padding:18px;font-size:.88rem;color:var(--muted)">Nada encontrado para “${esc(input.value)}”.</p>`;
   };
   input.onfocus = () => { draw(); box.classList.add("open"); };
   input.oninput = draw;
@@ -724,7 +755,7 @@ let filters = { cats: [], fams: [], q: "", sort: "rel" };
 function viewCatalog() {
   const hasPerf = P.some((p) => p.cat === "PERFUME");
   const showFam = hasPerf && (!filters.cats.length || filters.cats.includes("PERFUME"));
-  const list = P.filter((p) => (!filters.cats.length || filters.cats.includes(p.cat)) && (!filters.fams.length || (p.fam && filters.fams.includes(p.fam))) && (!filters.q || norm([p.name, kind(p), CATS[p.cat].label, p.desc, ...(p.top || []), ...(p.heart || []), ...(p.base || [])].join(" ")).includes(norm(filters.q))));
+  const list = P.filter((p) => (!filters.cats.length || filters.cats.includes(p.cat)) && (!filters.fams.length || (p.fam && filters.fams.includes(p.fam))) && (!filters.q || norm([p.name, kind(p), CATS[p.cat].label, p.desc, p.insp || "", ...(p.top || []), ...(p.heart || []), ...(p.base || [])].join(" ")).includes(norm(filters.q))));
   if (filters.sort === "nome") list.sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
   const title = filters.cats.length === 1 ? CATS[filters.cats[0]].label : "Todo o catálogo";
   const chip = (on, label, attr, color = "") => `<button class="chip ${on ? "on" : ""}" ${attr}>${color ? `<span class="dot" style="background:${color}"></span>` : ""}${label}</button>`;
@@ -761,7 +792,7 @@ function viewProduct(slug) {
       <div class="gal"><div class="thumbs" id="thumbs">${p.imgs.map((n, i) => `<button data-i="${i}" class="${i === 0 ? "on" : ""}" aria-label="Foto ${i + 1}"><img src="${img(n)}" alt="" /></button>`).join("")}</div><div class="mainimg" id="mainimg"><img id="mi" src="${img(p.imgs[0])}" alt="${esc(p.name)}" /></div></div>
       <div>
         <p class="eyebrow">Luné Seven</p><h1>${p.name}</h1>
-        <div class="tags">${p.fam ? `<span><span class="dot" style="background:${FAM[p.fam].color}"></span>${FAM[p.fam].label}</span>` : `<span>${CATS[p.cat].singular}</span>`}${p.gender ? `<span>${p.gender}</span>` : ""}${p.isNew ? `<span style="background:var(--gold);border-color:var(--gold);font-weight:600">Lançamento</span>` : ""}</div>
+        <div class="tags">${p.fam ? `<span><span class="dot" style="background:${FAM[p.fam].color}"></span>${FAM[p.fam].label}</span>` : `<span>${CATS[p.cat].singular}</span>`}${p.gender ? `<span>${p.gender}</span>` : ""}${p.isNew ? `<span style="background:var(--gold);border-color:var(--gold);font-weight:600">Lançamento</span>` : ""}</div>${p.insp ? `<p style="margin-top:14px;font-size:.88rem;color:var(--muted)">Inspiração olfativa: <b style="color:var(--ink)">${esc(p.insp)}</b></p>` : ""}
         <p class="desc">${p.desc}</p>
         <div class="buy">
           <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><span class="bigprice" id="bp"></span><span id="sb"></span></div>
