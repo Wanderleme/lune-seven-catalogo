@@ -334,8 +334,8 @@ footer ul button:hover,footer ul a:hover{color:var(--gold-l)}
 .trackbtn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 10px;border-radius:999px;font-size:.88rem;font-weight:500}
 .trackbtn:hover{background:rgba(30,26,23,.05)} .trackbtn svg{width:20px;height:20px} .trackbtn span{display:none}
 @media (min-width:1024px){.trackbtn span{display:inline}}
-.track{max-width:760px;margin:0 auto;padding:44px 20px 64px}
-.track h1{font-family:var(--serif,"Cormorant Garamond",serif);font-size:clamp(2.4rem,6vw,3.8rem);font-weight:500;line-height:1.05;margin-top:8px}
+.tpage{max-width:760px;margin:0 auto;padding:44px 20px 64px}
+.tpage h1{font-family:var(--serif,"Cormorant Garamond",serif);font-size:clamp(2.4rem,6vw,3.8rem);font-weight:500;line-height:1.05;margin-top:8px}
 .tform{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap} .tform input{flex:1;min-width:200px;height:50px;border:1px solid var(--border);border-radius:6px;padding:0 14px;font:600 1rem ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;background:#fff}
 .tform input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(170,106,44,.2)}
 .tnote{margin-top:22px;border:1px solid rgba(170,106,44,.3);background:rgba(239,231,218,.6);border-radius:10px;padding:14px 16px;font-size:.88rem}
@@ -343,14 +343,14 @@ footer ul button:hover,footer ul a:hover{color:var(--gold-l)}
 .thead{background:var(--ink);color:var(--cream);padding:18px 22px;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:8px}
 .thead .c{font:600 1.5rem ui-monospace,monospace;letter-spacing:.2em;margin-top:4px}
 .tbody{padding:22px}
-.steps{list-style:none;display:grid;margin-top:26px}
-.steps li{position:relative;display:flex;gap:12px;padding-bottom:22px}
-.steps li:not(:last-child)::before{content:"";position:absolute;left:15px;top:32px;bottom:0;width:2px;background:var(--border)}
-.steps li.done:not(.cur)::before{background:var(--gold)}
-.steps .dot{width:32px;height:32px;border-radius:50%;border:2px solid var(--border);display:grid;place-items:center;background:#fff;font-size:.75rem;font-weight:600;color:var(--muted);flex-shrink:0;position:relative;z-index:1}
-.steps li.done .dot{background:var(--gold);border-color:var(--gold);color:var(--ink)} .steps li.cur .dot{box-shadow:0 0 0 4px rgba(170,106,44,.25)}
-.steps .dot svg{width:16px;height:16px} .steps b{font-size:.9rem;display:block} .steps li:not(.done) b{font-weight:400;color:var(--muted)} .steps small{font-size:.75rem;color:var(--muted)}
-@media (min-width:640px){.steps{grid-template-columns:repeat(5,1fr)} .steps li{flex-direction:column;align-items:center;text-align:center;padding-bottom:0} .steps li:not(:last-child)::before{left:50%;right:-50%;top:15px;bottom:auto;width:auto;height:2px}}
+.tsteps{list-style:none;display:grid;margin-top:26px}
+.tsteps li{position:relative;display:flex;gap:12px;padding-bottom:22px}
+.tsteps li:not(:last-child)::before{content:"";position:absolute;left:15px;top:32px;bottom:0;width:2px;background:var(--border)}
+.tsteps li.done:not(.cur)::before{background:var(--gold)}
+.tsteps .dot{width:32px;height:32px;border-radius:50%;border:2px solid var(--border);display:grid;place-items:center;background:#fff;font-size:.75rem;font-weight:600;color:var(--muted);flex-shrink:0;position:relative;z-index:1}
+.tsteps li.done .dot{background:var(--gold);border-color:var(--gold);color:var(--ink)} .tsteps li.cur .dot{box-shadow:0 0 0 4px rgba(170,106,44,.25)}
+.tsteps .dot svg{width:16px;height:16px} .tsteps b{font-size:.9rem;display:block} .tsteps li:not(.done) b{font-weight:400;color:var(--muted)} .tsteps small{font-size:.75rem;color:var(--muted)}
+@media (min-width:640px){.tsteps{grid-template-columns:repeat(5,1fr)} .tsteps li{flex-direction:column;align-items:center;text-align:center;padding-bottom:0} .tsteps li:not(:last-child)::before{left:50%;right:-50%;top:15px;bottom:auto;width:auto;height:2px}}
 .trk{margin-top:24px;border:1px solid rgba(170,106,44,.3);border-radius:12px;padding:14px 16px}
 .trk .code{font:600 1.1rem ui-monospace,monospace;letter-spacing:.1em}
 .tlist{list-style:none;margin-top:8px;font-size:.9rem} .tlist li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)}
@@ -359,7 +359,7 @@ footer ul button:hover,footer ul a:hover{color:var(--gold-l)}
 </style>
 </head>
 <body>
-<div class="demo">Demonstração interativa do catálogo <b>Luné Seven</b> · o WhatsApp usa um número de exemplo · preços “sob consulta” até o cadastro no painel</div>
+<div class="demo">Demonstração interativa do catálogo <b>Luné Seven</b> · o WhatsApp usa um número de exemplo · perfumes a partir de R$ 29,99</div>
 
 <header class="site" id="hdr">
   <div class="wrap">
@@ -436,7 +436,7 @@ const CATS = {
   CORPO: { label: "Corpo", singular: "Cuidado com o corpo", desc: "Hidratação que nutre e perfuma" },
 };
 const FAM = { AMADEIRADO: { label: "Amadeirado", color: "#8A6A4F" }, FLORAL: { label: "Floral", color: "#C08A93" }, ORIENTAL: { label: "Oriental", color: "#9C5B3B" }, CITRICO: { label: "Cítrico", color: "#C9A43A" }, AROMATICO: { label: "Aromático", color: "#6F7F63" } };
-const SIZES = (id) => [{ id: id + "30", vol: "30ml", price: 0, stock: "ok" }, { id: id + "100", vol: "100ml", price: 0, stock: "ok" }];
+const SIZES = (id) => [{ id: id + "30", vol: "30ml", price: 29.99, stock: "ok" }, { id: id + "100", vol: "100ml", price: 59.99, stock: "ok" }];
 const P = [
   { slug: "instinto", name: "Instinto", cat: "PERFUME", fam: "CITRICO", gender: "Masculino", longevity: 4, sillage: 4,
     desc: "Para noites em que você quer chegar com presença. Instinto combina o frescor cítrico com um fundo amadeirado marcante: masculino, fresco e versátil para o trabalho, os compromissos do dia e aquele encontro depois do expediente. Inspirado no perfil olfativo do Dior Sauvage.",
@@ -444,7 +444,7 @@ const P = [
     imgs: ["instinto-2", "instinto-1", "instinto-3"], accent: "#2B3A55", insp: "Sauvage", vars: SIZES("in") },
   { slug: "impeto", name: "Ímpeto", cat: "PERFUME", fam: "CITRICO", gender: "Masculino", isNew: true,
     desc: "O perfume que você sempre quis, por um preço que você não esperava. Ímpeto, o novo lançamento da Luné Seven, combina frescor vibrante, sofisticação e personalidade em uma fragrância feita para homens que sabem o poder de uma boa presença. Porque não é só sobre estar bem vestido: é sobre ser lembrado. Inspirado no icônico Sospiro Vibrato, uma fragrância de luxo que custa cerca de R$ 2.000 — por menos de R$ 100.",
-    imgs: ["impeto-1", "impeto-2"], insp: "Vibrato", vars: SIZES("im") },
+    imgs: ["impeto-destaque", "impeto-1", "impeto-2"], insp: "Vibrato", vars: SIZES("im") },
   { slug: "creme-hidratante-corporal", name: "Creme Hidratante Corporal", cat: "CORPO",
     desc: "Nutre, perfuma e preserva. Um creme de textura macia que envolve a pele em hidratação e deixa um perfume delicado ao longo do dia. Rituais sensoriais para uma vida mais plena.",
     imgs: ["creme-hidratante-corporal-1", "creme-hidratante-corporal-2", "creme-hidratante-corporal-3"], vars: [{ id: "c30", vol: "30ml", price: 0, stock: "ok" }] },
@@ -685,7 +685,7 @@ const app = $("#app");
 function starPath(L, S, I) { const pts = []; for (let k = 0; k < 16; k++) { const r = k % 2 ? I : k % 4 === 0 ? L : S; const a = (k * Math.PI) / 8 - Math.PI / 2; pts.push((Math.cos(a) * r).toFixed(2) + "," + (Math.sin(a) * r).toFixed(2)); } return "M" + pts.join("L") + "Z"; }
 
 function viewHome() {
-  const hero = P[0];
+  const hero = P.find((x) => x.slug === "impeto") || P[0];
   const words = ["Seu", "ritual", "começa", "aqui."];
   const marquee = ["Corpo", "Mente", "Alma", "Rituais sensoriais", "Frescor cítrico", "Fundo amadeirado", "Autocuidado", "Tons quentes", "Leveza", "Renovação", "Hidratação", "Presença"];
   const T = starPath(6, 2.5, 1);
@@ -696,7 +696,7 @@ function viewHome() {
     <div class="wrap hgrid">
       <div class="visual" id="visual">
         <div class="arch">
-          <div class="photo"><img src="${img(hero.imgs[0])}" alt="${hero.name} — Luné Seven" /><div class="sweep"></div><div class="vig"></div><span id="nozzle" style="position:absolute;left:56%;top:14%;width:4px;height:4px"></span></div>
+          <div class="photo"><img src="${img(hero.imgs[0])}" alt="${hero.name} — Luné Seven" /><div class="sweep"></div><div class="vig"></div><span id="nozzle" style="position:absolute;left:${hero.slug === "impeto" ? "50%;top:22%" : "56%;top:14%"};width:4px;height:4px"></span></div>
           <svg class="archsvg" viewBox="0 0 340 460" aria-hidden="true">
             <defs><linearGradient id="cu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E3BE89"/><stop offset=".5" stop-color="#AA6A2C"/><stop offset="1" stop-color="#7B3408"/></linearGradient>
             <mask id="cres"><rect width="340" height="460" fill="#fff"/><circle cx="268" cy="80" r="21" fill="#000"/></mask>
@@ -893,13 +893,13 @@ function viewTrack(raw) {
       ${order.sample ? `<p class="tnote" style="margin:0 0 16px">Exemplo de pedido já enviado, para você ver como fica.</p>` : ""}
       <p class="serif" style="font-size:2rem;color:var(--gold-d)">${STEPS[order.step][0]}</p><p style="font-size:.88rem;color:var(--muted)">${STEPS[order.step][1]}</p>
       ${order.note ? `<p class="tnote" style="margin-top:14px">${esc(order.note)}</p>` : ""}
-      <ol class="steps" aria-label="Etapas do pedido">${steps}</ol>
+      <ol class="tsteps" aria-label="Etapas do pedido">${steps}</ol>
       ${order.tracking ? `<div class="trk"><p class="eyebrow">Código de rastreio</p><div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:6px"><span class="code">${order.tracking}</span><button class="chip" id="cpTrk" style="padding:4px 10px;font-size:.75rem">Copiar</button><a href="https://rastreamento.correios.com.br/app/index.php" target="_blank" rel="noopener noreferrer" style="color:var(--gold-d);font-weight:600;font-size:.88rem;text-decoration:underline">Acompanhar entrega ↗</a></div></div>` : ""}
       <p class="eyebrow" style="margin-top:26px">Itens</p><ul class="tlist">${order.items.map((i) => `<li><span>${i.qty}x ${esc(i.name)} <span style="color:var(--muted)">(${esc(i.vol)})</span></span><span style="color:var(--muted)">${i.price > 0 ? brl(i.price * i.qty) : "a confirmar"}</span></li>`).join("")}</ul>
       <a class="btn btn-ol" style="margin-top:24px" target="_blank" rel="noopener noreferrer" href="${waUrl(`Olá! Gostaria de saber sobre o meu pedido ${order.code}.`)}">${ICON.wa} Falar sobre este pedido</a>
     </div></section>`;
   }
-  app.innerHTML = `<div class="track"><p class="eyebrow">Acompanhe sua compra</p><h1>Rastrear pedido</h1>
+  app.innerHTML = `<div class="tpage"><p class="eyebrow">Acompanhe sua compra</p><h1>Rastrear pedido</h1>
     <p style="margin-top:12px;color:var(--muted);max-width:560px">Digite o código que aparece na sua mensagem do WhatsApp. Para ver um exemplo, use <button class="link" id="trySample" style="font-weight:700;color:var(--ink);text-decoration:underline">LS-7K3QX9</button>.</p>
     <form class="tform" id="tform" role="search"><label for="tcode" class="sr-only" style="position:absolute;left:-9999px">Código do pedido</label><input id="tcode" placeholder="LS-XXXXXX" maxlength="20" autocomplete="off" spellcheck="false" value="${code || esc(decodeURIComponent(raw || ""))}" required /><button class="btn btn-ink btn-lg" type="submit">${ICON.pkg} Rastrear</button></form>
     ${chips ? `<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;font-size:.85rem"><span style="color:var(--muted)">Seus pedidos neste aparelho:</span>${chips}</div>` : ""}
