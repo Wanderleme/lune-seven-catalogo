@@ -102,6 +102,13 @@ nav.main a:hover,nav.main a.on{color:var(--gold-d)}
 .arch{position:relative;height:100%;aspect-ratio:340/460;margin:0 auto}
 .photo{position:absolute;left:9.4%;top:6.5%;width:81.2%;height:87%;border-radius:999px;overflow:hidden;background:radial-gradient(120% 80% at 50% 30%,#4a2a14,#1e1a17 70%);box-shadow:0 40px 80px -20px rgba(0,0,0,.7);clip-path:inset(100% 0 0 0 round 999px);animation:reveal 1.7s .35s var(--ease) forwards}
 @keyframes reveal{to{clip-path:inset(0 0 0 0 round 999px)}}
+.beam{position:absolute;left:-38%;top:-26%;width:125%;height:150%;pointer-events:none;z-index:2;transform-origin:0 0;transform:rotate(-15deg);opacity:0;mix-blend-mode:screen;clip-path:polygon(0 0,15% 0,90% 100%,40% 100%);background:linear-gradient(162deg,rgba(227,190,137,.42),rgba(227,190,137,.12) 62%,transparent 92%);animation:beamIn 2.5s .1s var(--ease) forwards,beamBreath 5s 2.8s ease-in-out infinite}
+@keyframes beamIn{0%{opacity:0;transform:rotate(-15deg)}30%{opacity:1}100%{opacity:1;transform:rotate(-3deg)}}
+@keyframes beamBreath{0%,100%{opacity:1}50%{opacity:.72}}
+.beam i{position:absolute;width:4px;height:4px;border-radius:50%;background:#F0CFA0;opacity:0;animation:mote 6s ease-in-out infinite}
+@keyframes mote{0%{opacity:0;transform:translate(0,0)}30%{opacity:.8}100%{opacity:0;transform:translate(14px,-70px)}}
+.photo .shade{position:absolute;inset:0;background:#120d0a;opacity:.7;animation:lightUp 1.9s 1s var(--ease) forwards}
+@keyframes lightUp{to{opacity:0}}
 .photo img{width:100%;height:100%;object-fit:cover;transform:scale(1.2);filter:blur(8px);animation:focusIn 3.2s .35s var(--ease) forwards,floaty 6s 3.5s ease-in-out infinite}
 @keyframes focusIn{to{transform:scale(1.02);filter:blur(0)}}
 @keyframes floaty{0%,100%{transform:scale(1.02) translateY(0)}50%{transform:scale(1.02) translateY(-8px)}}
@@ -696,7 +703,7 @@ function viewHome() {
     <div class="wrap hgrid">
       <div class="visual" id="visual">
         <div class="arch">
-          <div class="photo"><img src="${img(hero.imgs[0])}" alt="${hero.name} — Luné Seven" /><div class="sweep"></div><div class="vig"></div><span id="nozzle" style="position:absolute;left:${hero.slug === "impeto" ? "50%;top:22%" : "56%;top:14%"};width:4px;height:4px"></span></div>
+          <div class="photo"><img src="${img(hero.imgs[0])}" alt="${hero.name} — Luné Seven" /><div class="shade"></div><div class="sweep"></div><div class="vig"></div><span id="nozzle" style="position:absolute;left:${hero.slug === "impeto" ? "50%;top:22%" : "56%;top:14%"};width:4px;height:4px"></span></div>
           <svg class="archsvg" viewBox="0 0 340 460" aria-hidden="true">
             <defs><linearGradient id="cu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E3BE89"/><stop offset=".5" stop-color="#AA6A2C"/><stop offset="1" stop-color="#7B3408"/></linearGradient>
             <mask id="cres"><rect width="340" height="460" fill="#fff"/><circle cx="268" cy="80" r="21" fill="#000"/></mask>
@@ -707,6 +714,7 @@ function viewHome() {
             <g transform="translate(78 352)"><circle class="starglow" r="34" fill="url(#sg)"/><path class="star" d="${starPath(30, 13, 3.6)}" fill="url(#cu)"/></g>
             ${[[70, 120, 1], [290, 300, .8], [250, 400, 1.1], [95, 220, .7]].map(([x, y, s], i) => `<path class="spark" style="animation-delay:${2 + i * .7}s" transform="translate(${x} ${y}) scale(${s})" d="${T}" fill="#E3BE89"/>`).join("")}
           </svg>
+          <div class="beam" aria-hidden="true"><i style="left:22%;top:20%;animation-delay:0.4s"></i><i style="left:30%;top:34%;animation-delay:1.6s"></i><i style="left:38%;top:46%;animation-delay:2.9s"></i><i style="left:45%;top:58%;animation-delay:0.9s"></i><i style="left:52%;top:70%;animation-delay:2.2s"></i><i style="left:34%;top:52%;animation-delay:3.6s"></i><i style="left:48%;top:40%;animation-delay:1.2s"></i><i style="left:58%;top:80%;animation-delay:3.1s"></i><i style="left:26%;top:28%;animation-delay:4.4s"></i><i style="left:41%;top:64%;animation-delay:0.2s"></i><i style="left:55%;top:74%;animation-delay:4.9s"></i><i style="left:36%;top:38%;animation-delay:2.6s"></i></div>
           <div class="feat"><a href="#p-${hero.slug}"><div style="flex:1;min-width:0"><p class="eyebrow" style="color:var(--gold-l);font-size:.6rem">Destaque da casa</p><p class="serif" style="font-size:1.6rem;line-height:1.1;margin-top:4px">${hero.name}</p><p style="font-size:.75rem;color:rgba(250,249,246,.6)">Luné Seven · Perfume masculino</p><p style="font-size:.85rem;margin-top:4px;color:var(--gold-l);font-weight:600">${fromPrice(hero)}</p></div><span class="go">${ICON.arrow.replace("<svg", '<svg width="16" height="16"')}</span></a></div>
         </div>
       </div>
